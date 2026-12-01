@@ -1,5 +1,23 @@
 # Change Log
 
+## 0.5.21 (2026-12-01)
+
+### Other changes
+
+#### Commits since v0.5.20
+
+- chore(deps): update dependency @balena/lint to v11.1.4 (#259)
+- chore(deps): update dependency @balena/lint to v11.1.3 (#258)
+- chore(deps): update alpine packages to v3.5.9-r2 (#257)
+- chore(deps): update dependency @balena/lint to v11.1.2 (#256)
+- chore(deps): lock file maintenance (#255)
+- chore(deps): lock file maintenance (#254)
+- chore(ci): update softprops/action-gh-release action to v3.0.5 (#252)
+- chore(deps): lock file maintenance (#253)
+- chore(deps): update dependency balena-sdk to v23.2.32 (#251)
+- chore(deps): update dependency balena-sdk to v23.2.31 (#250)
+- chore(deps): update dependency @types/node to v26.6.11 (#248)
+
 ## 0.5.20 (2026-11-28)
 
 ### Other changes
