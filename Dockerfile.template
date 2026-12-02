@@ -6,7 +6,8 @@ ARG ALPINE_VERSION=3.24.4@sha256:f59abe656b692d901e184be3445e084786602108599d2a5
 # Renovate tracks these apk pins via repology, which reports the full version
 # with its Alpine revision (`-rN`), so a Renovate bump writes the `-rN` into the
 # pin (e.g. `8.23.0-r0`). Most packages install with the fuzzy operator (`=~`).
-# libcrypto3, libssl3 and zlib install as a floor (`>=`) instead, see below.
+# libcrypto3, libssl3, zlib and the busybox packages install as a floor (`>=`)
+# instead, see below.
 # renovate: alpine-package=nodejs
 ARG NODEJS_VERSION=24.22.3-r0
 # renovate: alpine-package=npm
@@ -35,6 +36,10 @@ ARG LIBCRYPTO3_VERSION=3.5.10-r0
 ARG LIBSSL3_VERSION=3.5.10-r0
 # renovate: alpine-package=zlib
 ARG ZLIB_VERSION=1.4-r0
+# busybox, busybox-binsh and ssl_client all build from the busybox source
+# package and share its version, so one pin covers all three.
+# renovate: alpine-package=busybox
+ARG BUSYBOX_VERSION=1.37.0-r32
 
 # --- build stage: needs npm + dev deps to compile TypeScript ---------------
 FROM alpine:${ALPINE_VERSION} AS builder
@@ -57,6 +62,7 @@ ARG LIBCRYPTO3_VERSION
 ARG LIBSSL3_VERSION
 ARG CARES_VERSION
 ARG ZLIB_VERSION
+ARG BUSYBOX_VERSION
 LABEL org.opencontainers.image.source="https://github.com/schubydoo/autohupr"
 LABEL org.opencontainers.image.description="Automatically keep your balenaOS host release and balena supervisor up to date with this block"
 LABEL org.opencontainers.image.licenses="Apache-2.0"
@@ -68,6 +74,9 @@ RUN apk add --no-cache \
       "libcrypto3>=${LIBCRYPTO3_VERSION}" \
       "libssl3>=${LIBSSL3_VERSION}" \
       "zlib>=${ZLIB_VERSION}" \
+      "busybox>=${BUSYBOX_VERSION}" \
+      "busybox-binsh>=${BUSYBOX_VERSION}" \
+      "ssl_client>=${BUSYBOX_VERSION}" \
     && addgroup -S app && adduser -S app -G app
 WORKDIR /usr/src/app
 # Cap the libuv thread pool at 2 (default 4). This app issues only occasional,
