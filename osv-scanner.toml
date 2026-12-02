@@ -2,23 +2,26 @@
 # OpenSSF Scorecard reads this file for its Vulnerabilities check.
 # Each ignore needs a reason and an expiry date. When the date passes, the
 # finding comes back, and you decide again.
+#
+# The expiry field is effectiveUntil. OSV-Scanner 2.7.1, which Scorecard
+# v5.7.0 (scorecard-action v2.6.0) uses, reads effectiveUntil first. It reads
+# the older ignoreUntil only as a fallback, and it warns that ignoreUntil is
+# deprecated.
 
 [[IgnoredVulns]]
-# minimatch 10.2.6 and 7.4.9, pulled in only by lint tooling: eslint,
-# @eslint/config-array, @typescript-eslint/typescript-estree (10.2.6) and
-# depcheck (7.4.9). Their latest releases still require minimatch ^10 or ^7,
-# and the fix is only in 11.0.1. Dependabot alert 13 is dismissed with the
-# same reason.
+# minimatch 7.4.9, pulled in only by depcheck 1.4.7 (lint tooling). eslint,
+# @eslint/config-array and @typescript-eslint/typescript-estree now use the
+# fixed minimatch 11.0.9. depcheck 1.4.7 is its latest release and still
+# requires minimatch ^7, and the fix is only in 11.0.1. Dependabot alert 13 is
+# dismissed with the same reason.
 id = "CVE-2026-118764" # also GHSA-g3hv-75wg-m249
-# ignoreUntil, not effectiveUntil: OSV-Scanner reads only this field for a
-# vulnerability ignore.
-ignoreUntil = 2027-02-09
-reason = "Unreachable here. The bug needs optimizationLevel >= 2, and no caller sets it (default 1), checked in eslint 10.14.0, @eslint/config-array 0.23.5, @typescript-eslint/typescript-estree 8.72.1 and depcheck 1.4.7. The patterns come only from this repo's own lint configuration. Dev tooling only, nothing ships."
+effectiveUntil = 2027-02-09
+reason = "Unreachable here. The bug needs optimizationLevel >= 2, and depcheck 1.4.7 never sets it (default 1). The patterns come only from this repo's own lint configuration. Dev tooling only, nothing ships."
 
 [[IgnoredVulns]]
 # minimatch 7.4.9, pulled in only by depcheck 1.4.7 (lint tooling). depcheck
 # 1.4.7 is its latest release and still requires minimatch ^7, and the fix is
 # only in 11.0.8. Dependabot alert 14 is dismissed with the same reason.
 id = "CVE-2026-140006" # also GHSA-c859-jr93-m5j4
-ignoreUntil = 2027-03-02
+effectiveUntil = 2027-03-02
 reason = "Unreachable here. The bug is only in minimatch.escape(), and depcheck 1.4.7 never calls it. It uses minimatch(path, glob) in check.js and special/gulp-load-plugins.js only. Dev tooling only, nothing ships."
