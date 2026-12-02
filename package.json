@@ -4,7 +4,7 @@
     "es5-ext": true
   },
   "name": "autohupr",
-  "version": "0.5.18",
+  "version": "0.5.21",
   "description": "Automatically keep your balenaOS host release and balena supervisor up to date with this block.",
   "main": "build/main.js",
   "private": true,
@@ -35,8 +35,8 @@
     "ms": "3.0.0-canary.202508261828"
   },
   "devDependencies": {
-    "@balena/lint": "11.1.1",
-    "@types/node": "26.6.6",
+    "@balena/lint": "11.1.4",
+    "@types/node": "26.6.11",
     "rimraf": "6.1.4",
     "typescript": "6.0.3"
   }
