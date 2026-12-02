@@ -14,3 +14,11 @@ id = "CVE-2026-118764" # also GHSA-g3hv-75wg-m249
 # vulnerability ignore.
 ignoreUntil = 2027-02-09
 reason = "Unreachable here. The bug needs optimizationLevel >= 2, and no caller sets it (default 1), checked in eslint 10.14.0, @eslint/config-array 0.23.5, @typescript-eslint/typescript-estree 8.72.1 and depcheck 1.4.7. The patterns come only from this repo's own lint configuration. Dev tooling only, nothing ships."
+
+[[IgnoredVulns]]
+# minimatch 7.4.9, pulled in only by depcheck 1.4.7 (lint tooling). depcheck
+# 1.4.7 is its latest release and still requires minimatch ^7, and the fix is
+# only in 11.0.8. Dependabot alert 14 is dismissed with the same reason.
+id = "CVE-2026-140006" # also GHSA-c859-jr93-m5j4
+ignoreUntil = 2027-03-02
+reason = "Unreachable here. The bug is only in minimatch.escape(), and depcheck 1.4.7 never calls it. It uses minimatch(path, glob) in check.js and special/gulp-load-plugins.js only. Dev tooling only, nothing ships."
