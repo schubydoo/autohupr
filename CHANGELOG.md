@@ -1,5 +1,18 @@
 # Change Log
 
+## 0.5.22 (2026-12-02)
+
+### Security
+
+- Fix security issues: upgrade busybox, busybox-binsh and ssl_client to 1.37.0-r32 for CVE-2026-140044, and record the unreachable minimatch escape() bug (CVE-2026-140006) in osv-scanner.toml ([#263](https://github.com/schubydoo/autohupr/pull/263))
+
+### Other changes
+
+#### Commits since v0.5.21
+
+- chore(ci): update actions/setup-node action to v7.2.0 (#262)
+- chore(deps): update alpine packages to v3.5.10-r0 (#260)
+
 ## 0.5.21 (2026-12-01)
 
 ### Other changes
