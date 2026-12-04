@@ -9,9 +9,9 @@ ARG ALPINE_VERSION=3.25.0@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4
 # libcrypto3, libssl3, zlib and the busybox packages install as a floor (`>=`)
 # instead, see below.
 # renovate: alpine-package=nodejs
-ARG NODEJS_VERSION=24.22.3-r0
+ARG NODEJS_VERSION=26.13.1-r1
 # renovate: alpine-package=npm
-ARG NPM_VERSION=11.12.1
+ARG NPM_VERSION=12.2.3-r0
 # renovate: alpine-package=tini
 ARG TINI_VERSION=0.19.0
 # renovate: alpine-package=curl
