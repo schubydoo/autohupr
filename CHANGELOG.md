@@ -1,5 +1,15 @@
 # Change Log
 
+## 0.5.23 (2026-12-07)
+
+### Other changes
+
+#### Commits since v0.5.22
+
+- chore(deps): lock file maintenance (#268)
+- chore(deps): update alpine to v3.25.0 with nodejs 26 and npm 12 (#267)
+- chore(deps): update dependency balena-sdk to v23.3.2 (#265)
+
 ## 0.5.22 (2026-12-02)
 
 ### Security
