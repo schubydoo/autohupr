@@ -1,5 +1,14 @@
 # Change Log
 
+## 0.5.24 (2026-12-09)
+
+### Other changes
+
+#### Commits since v0.5.23
+
+- chore(ci): update github/codeql-action action to v4.39.6 (#271)
+- chore(deps): update dependency @balena/lint to v11.1.5 (#269)
+
 ## 0.5.23 (2026-12-07)
 
 ### Other changes
