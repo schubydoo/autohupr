@@ -58,7 +58,9 @@ jobs:
             exit 0
           fi
           [ "$status" -eq 0 ] || exit "$status"
-          count=$(find .changeset -maxdepth 1 -name '*.md' 2>/dev/null | wc -l)
+          # knope deletes .changeset/ in a release, so find fails there. With pipefail,
+          # that failure stopped this step on every release PR merge.
+          count=$( { find .changeset -maxdepth 1 -name '*.md' 2>/dev/null || true; } | wc -l)
           echo "pending fragments (generated included): $count"
           echo "has=$([ "$count" -gt 0 ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
 
