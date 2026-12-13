@@ -1,5 +1,19 @@
 # Change Log
 
+## 0.5.25 (2026-12-13)
+
+### Fixes
+
+- Fix the block build: Alpine 3.25 replaced nodejs 26.13.1-r1 with 26.15.0-r1, so the old pin no longer installed ([#272](https://github.com/schubydoo/autohupr/pull/272))
+- v0.5.24 was not published to balenaHub or GHCR, because its image build failed. This release contains all of the changes in v0.5.24 ([#276](https://github.com/schubydoo/autohupr/pull/276))
+
+### Other changes
+
+#### Commits since v0.5.24
+
+- chore(deps): update dependency busybox to v1.38.0-r9 (#275)
+- fix(docker): pin nodejs and npm to the major and install curl and c-ares as a floor (#274)
+
 ## 0.5.24 (2026-12-09)
 
 ### Other changes
