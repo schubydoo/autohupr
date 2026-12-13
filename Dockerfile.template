@@ -5,9 +5,9 @@ ARG ALPINE_VERSION=3.25.0@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4
 
 # Renovate tracks these apk pins via repology, which reports the full version
 # with its Alpine revision (`-rN`), so a Renovate bump writes the `-rN` into the
-# pin (e.g. `8.23.0-r0`). Most packages install with the fuzzy operator (`=~`).
-# libcrypto3, libssl3, zlib and the busybox packages install as a floor (`>=`)
-# instead, see below.
+# pin (e.g. `8.23.0-r0`). tini installs with the fuzzy operator (`=~`). curl,
+# c-ares, libcrypto3, libssl3, zlib and the busybox packages install as a floor
+# (`>=`) instead, see below.
 #
 # nodejs and npm are pinned to the major only, so `=~26` accepts any 26.x.
 # Alpine keeps only the newest package on its mirror, so a full `-rN` pin
@@ -28,6 +28,8 @@ ARG CURL_VERSION=8.23.0-r0
 # implicit they track the base image, so they only move when ALPINE_VERSION
 # does; pinned, Renovate updates them on their own cadence. These carry most of
 # the CVE traffic, so the explicit pins are the point.
+# curl and c-ares install as a floor (`>=`): a Renovate bump still raises the
+# floor and ships the fix, and a newer Alpine rebuild still installs.
 # renovate: alpine-package=c-ares
 ARG CARES_VERSION=1.34.9-r0
 
@@ -76,8 +78,8 @@ LABEL org.opencontainers.image.licenses="Apache-2.0"
 RUN apk add --no-cache \
       "nodejs=~${NODEJS_VERSION}" \
       "tini=~${TINI_VERSION}" \
-      "curl=~${CURL_VERSION}" \
-      "c-ares=~${CARES_VERSION}" \
+      "curl>=${CURL_VERSION}" \
+      "c-ares>=${CARES_VERSION}" \
       "libcrypto3>=${LIBCRYPTO3_VERSION}" \
       "libssl3>=${LIBSSL3_VERSION}" \
       "zlib>=${ZLIB_VERSION}" \
