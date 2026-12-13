@@ -8,10 +8,17 @@ ARG ALPINE_VERSION=3.25.0@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4
 # pin (e.g. `8.23.0-r0`). Most packages install with the fuzzy operator (`=~`).
 # libcrypto3, libssl3, zlib and the busybox packages install as a floor (`>=`)
 # instead, see below.
+#
+# nodejs and npm are pinned to the major only, so `=~26` accepts any 26.x.
+# Alpine keeps only the newest package on its mirror, so a full `-rN` pin
+# stopped matching when Alpine moved nodejs to a new release (v0.5.24 failed
+# that way). The renovate-config preset keeps these pins at one number and
+# opens a PR only for a new major. A Node patch reaches the image only when
+# the image is rebuilt for another reason.
 # renovate: alpine-package=nodejs
-ARG NODEJS_VERSION=26.15.0-r1
+ARG NODEJS_VERSION=26
 # renovate: alpine-package=npm
-ARG NPM_VERSION=12.2.3-r0
+ARG NPM_VERSION=12
 # renovate: alpine-package=tini
 ARG TINI_VERSION=0.19.0
 # renovate: alpine-package=curl
