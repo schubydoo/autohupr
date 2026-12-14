@@ -1,5 +1,16 @@
 # Change Log
 
+## 0.5.26 (2026-12-14)
+
+### Other changes
+
+#### Commits since v0.5.25
+
+- chore(deps): lock file maintenance (#281)
+- chore(deps): update dependency balena-sdk to v23.4.0 (#280)
+- chore(deps): update dependency @types/node to v26.6.12 (#279)
+- chore(ci): update softprops/action-gh-release action to v3.0.6 (#277)
+
 ## 0.5.25 (2026-12-13)
 
 ### Fixes
