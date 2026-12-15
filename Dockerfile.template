@@ -22,7 +22,7 @@ ARG NPM_VERSION=12
 # renovate: alpine-package=tini
 ARG TINI_VERSION=0.19.0
 # renovate: alpine-package=curl
-ARG CURL_VERSION=8.23.0-r0
+ARG CURL_VERSION=8.24.0-r0
 
 # Pulled in as dependencies of nodejs/curl rather than named directly. Left
 # implicit they track the base image, so they only move when ALPINE_VERSION
