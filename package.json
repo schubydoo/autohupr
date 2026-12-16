@@ -37,7 +37,7 @@
   "devDependencies": {
     "@balena/lint": "11.1.6",
     "@types/node": "26.6.12",
-    "rimraf": "6.1.4",
+    "rimraf": "6.1.5",
     "typescript": "6.0.3"
   }
 }
