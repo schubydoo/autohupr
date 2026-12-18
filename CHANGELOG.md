@@ -1,5 +1,22 @@
 # Change Log
 
+## 0.5.27 (2026-12-18)
+
+### Other changes
+
+#### Commits since v0.5.26
+
+- fix(docker): give busybox a floor per arch (#293)
+- chore(deps): update dependency @balena/lint to v11.1.8 (#292)
+- chore(ci): update balena-io/deploy-to-balena-action action to v2.3.5 (#290)
+- chore(ci): update trufflesecurity/trufflehog action to v3.100.2 (#291)
+- chore(deps): update dependency @balena/lint to v11.1.7 (#288)
+- chore(deps): update alpine docker tag to v3.25.1 (#286)
+- chore(deps): update dependency rimraf to v6.1.5 (#287)
+- chore(deps): update dependency curl to v8.24.0-r0 (#285)
+- chore(deps): update dependency @balena/lint to v11.1.6 (#283)
+- chore(ci): update github/codeql-action action to v4.39.7 (#282)
+
 ## 0.5.26 (2026-12-14)
 
 ### Other changes
