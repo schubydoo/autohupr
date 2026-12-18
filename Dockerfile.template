@@ -6,8 +6,8 @@ ARG ALPINE_VERSION=3.25.1@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe
 # Renovate tracks these apk pins via repology, which reports the full version
 # with its Alpine revision (`-rN`), so a Renovate bump writes the `-rN` into the
 # pin (e.g. `8.23.0-r0`). tini installs with the fuzzy operator (`=~`). curl,
-# c-ares, libcrypto3, libssl3, zlib and the busybox packages install as a floor
-# (`>=`) instead, see below.
+# c-ares, libcrypto3, libssl3 and zlib install as a floor (`>=`) instead, see
+# below. busybox has a floor per arch, tracked by the apk datasource, see below.
 #
 # nodejs and npm are pinned to the major only, so `=~26` accepts any 26.x.
 # Alpine keeps only the newest package on its mirror, so a full `-rN` pin
@@ -46,9 +46,18 @@ ARG LIBSSL3_VERSION=3.5.10-r0
 # renovate: alpine-package=zlib
 ARG ZLIB_VERSION=1.4-r0
 # busybox, busybox-binsh and ssl_client all build from the busybox source
-# package and share its version, so one pin covers all three.
-# renovate: alpine-package=busybox
-ARG BUSYBOX_VERSION=1.38.0-r9
+# package and share its version, so one floor covers all three.
+# busybox has one floor per arch. The Alpine aarch64 and armv7 builds can lag
+# x86_64, and repology reports only x86_64, so one shared floor can name a
+# revision that no arm build has (r13 on x86_64 but r9 on arm, 2026-12-18).
+# Renovate reads each arch's own APKINDEX through the apk datasource and opens
+# one PR per arch. The runtime stage picks the floor by `apk --print-arch`.
+# renovate: datasource=apk depName=busybox arch=x86_64
+ARG BUSYBOX_VERSION_AMD64=1.38.0-r13
+# renovate: datasource=apk depName=busybox arch=aarch64
+ARG BUSYBOX_VERSION_ARM64=1.38.0-r9
+# renovate: datasource=apk depName=busybox arch=armv7
+ARG BUSYBOX_VERSION_ARMV7=1.38.0-r9
 
 # --- build stage: needs npm + dev deps to compile TypeScript ---------------
 FROM alpine:${ALPINE_VERSION} AS builder
@@ -71,11 +80,20 @@ ARG LIBCRYPTO3_VERSION
 ARG LIBSSL3_VERSION
 ARG CARES_VERSION
 ARG ZLIB_VERSION
-ARG BUSYBOX_VERSION
+ARG BUSYBOX_VERSION_AMD64
+ARG BUSYBOX_VERSION_ARM64
+ARG BUSYBOX_VERSION_ARMV7
 LABEL org.opencontainers.image.source="https://github.com/schubydoo/autohupr"
 LABEL org.opencontainers.image.description="Automatically keep your balenaOS host release and balena supervisor up to date with this block"
 LABEL org.opencontainers.image.licenses="Apache-2.0"
-RUN apk add --no-cache \
+# An arch with no busybox floor fails the build instead of installing unpinned.
+RUN case "$(apk --print-arch)" in \
+      x86_64) BUSYBOX_VERSION="${BUSYBOX_VERSION_AMD64}" ;; \
+      aarch64) BUSYBOX_VERSION="${BUSYBOX_VERSION_ARM64}" ;; \
+      armv7) BUSYBOX_VERSION="${BUSYBOX_VERSION_ARMV7}" ;; \
+    esac \
+    && : "${BUSYBOX_VERSION:?no busybox floor for this arch}" \
+    && apk add --no-cache \
       "nodejs=~${NODEJS_VERSION}" \
       "tini=~${TINI_VERSION}" \
       "curl>=${CURL_VERSION}" \
