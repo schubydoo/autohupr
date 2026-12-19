@@ -1,5 +1,13 @@
 # Change Log
 
+## 0.5.28 (2026-12-19)
+
+### Other changes
+
+#### Commits since v0.5.27
+
+- chore(deps): update dependency @balena/lint to v11.2.3 (#294)
+
 ## 0.5.27 (2026-12-18)
 
 ### Other changes
