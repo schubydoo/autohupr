@@ -57,7 +57,7 @@ ARG BUSYBOX_VERSION_AMD64=1.38.0-r13
 # renovate: datasource=apk depName=busybox arch=aarch64
 ARG BUSYBOX_VERSION_ARM64=1.38.0-r9
 # renovate: datasource=apk depName=busybox arch=armv7
-ARG BUSYBOX_VERSION_ARMV7=1.38.0-r9
+ARG BUSYBOX_VERSION_ARMV7=1.38.0-r13
 
 # --- build stage: needs npm + dev deps to compile TypeScript ---------------
 FROM alpine:${ALPINE_VERSION} AS builder
