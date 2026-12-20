@@ -1,5 +1,17 @@
 # Change Log
 
+## 0.5.28 (2026-12-20)
+
+### Other changes
+
+#### Commits since v0.5.27
+
+- chore(deps): update busybox-aarch64 apk package to v1.38.0-r13 (#299)
+- chore(deps): update busybox-armv7 apk package to v1.38.0-r13 (#298)
+- chore(ci): update softprops/action-gh-release action to v3.1.0 (#297)
+- chore(deps): update dependency @balena/lint to v11.2.4 (#296)
+- chore(deps): update dependency @balena/lint to v11.2.3 (#294)
+
 ## 0.5.27 (2026-12-18)
 
 ### Other changes
