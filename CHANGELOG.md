@@ -1,5 +1,15 @@
 # Change Log
 
+## 0.5.29 (2026-12-24)
+
+### Other changes
+
+#### Commits since v0.5.28
+
+- chore(deps): update dependency rimraf to v6.1.6 (#303)
+- chore(ci): update balena-io/deploy-to-balena-action action to v2.3.6 (#300)
+- chore(ci): update trufflesecurity/trufflehog action to v3.101.0 (#301)
+
 ## 0.5.28 (2026-12-20)
 
 ### Other changes
