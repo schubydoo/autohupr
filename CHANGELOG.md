@@ -1,5 +1,14 @@
 # Change Log
 
+## 0.5.30 (2026-12-25)
+
+### Other changes
+
+#### Commits since v0.5.29
+
+- chore(deps): update dependency balena-sdk to v23.4.1 (#305)
+- chore(ci): update softprops/action-gh-release action to v3.1.1 (#304)
+
 ## 0.5.29 (2026-12-24)
 
 ### Other changes
