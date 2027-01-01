@@ -35,9 +35,9 @@
     "ms": "3.0.0-canary.202508261828"
   },
   "devDependencies": {
-    "@balena/lint": "11.2.5",
+    "@balena/lint": "11.2.6",
     "@types/node": "26.6.12",
-    "rimraf": "6.1.6",
+    "rimraf": "6.1.7",
     "typescript": "6.0.3"
   }
 }
