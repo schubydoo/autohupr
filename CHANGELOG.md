@@ -1,5 +1,17 @@
 # Change Log
 
+## 0.5.31 (2027-01-01)
+
+### Other changes
+
+#### Commits since v0.5.30
+
+- chore(deps): update dependency knope-dev/knope to v0.24.1 (#310)
+- chore(deps): update dependency balena-sdk to v23.4.2 (#312)
+- chore(deps): update npm (non-major) (#311)
+- chore(deps): update dependency @balena/lint to v11.2.5 (#309)
+- chore(deps): lock file maintenance (#307)
+
 ## 0.5.30 (2026-12-25)
 
 ### Other changes
